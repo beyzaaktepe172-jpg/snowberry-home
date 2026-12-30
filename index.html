@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Snowberry Home</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse, #293451, #101724 80%);
+      height: 100dvh;
+      display: grid;
+      place-content: center;
+      color: #ffdfac;
+      font: bold clamp(10px, 1.25vw, 18px) monospace;
+      text-align: center;
+    }
+    main {
+      width: min(97vw, 143vh, 1600px);
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      display: block;
+    }
+    footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45em;
+      color: #dac7bc;
+    }
+    kbd {
+      border: 2px solid #938492;
+      border-bottom-width: 4px;
+      padding: 0.2em 0.42em;
+      background: #30364d;
+      color: #fff1d2;
+      border-radius: 5px;
+    }
+    span {
+      margin: 0 1.5em 0 0.3em;
+    }
+  </style>
+  <main>
+    <div id="game"></div>
+    <footer>
+      <kbd>WASD</kbd> / <kbd>&uarr; &larr; &darr; &rarr;</kbd><span>Move</span
+      ><kbd>E</kbd> Interact
+    </footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</html>
