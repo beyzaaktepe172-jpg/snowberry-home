@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+﻿import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -21,10 +21,10 @@ try {
     page.evaluate(() => {
       const ctx = document.querySelector("canvas").getContext("2d");
       return [
-        [403, 56, 12, 30],
-        [228, 89, 24, 20],
-        [150, 76, 48, 42],
-        [228, 111, 24, 44],
+        [403, 90, 12, 30],
+        [228, 123, 24, 20],
+        [150, 110, 48, 42],
+        [228, 145, 24, 44],
       ].map((args) => Array.from(ctx.getImageData(...args).data).join());
     });
   await page.screenshot({ path: "preview.png" });
@@ -40,6 +40,7 @@ try {
   async function toggle(key) {
     for (const expected of [false, true]) {
       await hold("e", 90);
+      await page.waitForFunction(() => !window.state.task);
       assert.equal((await state())[key], expected);
     }
   }
@@ -50,6 +51,26 @@ try {
   await hold("a", 740);
   assert.equal((await state()).face, 3);
   await toggle("lights");
+  // From the tree, walk down between the lamp and sofa, then back
+  // through the narrow passage between the lamp and divider.
+  async function walkTo(key, axis, target, sign) {
+    await page.keyboard.down(key);
+    await page.waitForFunction(
+      ([axis, target, sign]) => sign * (window.state[axis] - target) >= 0,
+      [axis, target, sign],
+      { timeout: 3000 },
+    );
+    await page.keyboard.up(key);
+    await wait(50);
+    assert((await state()).valid);
+  }
+  await walkTo("d", "x", 177, 1);
+  await walkTo("s", "y", 265, 1);
+  await walkTo("a", "x", 150, -1);
+  await walkTo("w", "y", 207, -1);
+  await walkTo("d", "x", 158, 1);
+  await walkTo("w", "y", 161, -1);
+
   await hold("ArrowLeft", 2450);
   s = await state();
   assert(s.x >= 24 && s.x < 26);

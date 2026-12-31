@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test.mjs",
+    "test": "node test.mjs && node actions.mjs",
     "dev": "vite",
     "build": "tsc && vite build"
   },
@@ -13,9 +13,11 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@fontsource/pixelify-sans": "^6.0.1",
     "phaser": "^3.90.0"
   },
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
